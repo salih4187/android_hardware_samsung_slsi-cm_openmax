@@ -923,10 +923,16 @@ OMX_ERRORTYPE Exynos_OSAL_GetInfoFromMetaData(OMX_IN OMX_BYTE pBuffer,
  * | kMetadataBufferTypeGrallocSource |     buffer_handle_t      |
  * ---------------------------------------------------------------
  *
+ * If MetadataBufferType is kMetadataBufferTypeNativeHandleSource, then
+ * ---------------------------------------------------------------
+ * |  kMetadataBufferTypeNativeHandleSource | native_handle_t*   |
+ * ---------------------------------------------------------------
+ *
  * If MetadataBufferType is kMetadataBufferTypeEncodeOutput, then
  * ---------------------------------------------------------------
  * | kMetadataBufferTypeEncodeOutput  |     buffer_handle_t      |
  * ---------------------------------------------------------------
+ *
  */
 
     /* MetadataBufferType */
@@ -959,6 +965,21 @@ OMX_ERRORTYPE Exynos_OSAL_GetInfoFromMetaData(OMX_IN OMX_BYTE pBuffer,
 
         if (ppBuf[0] == NULL)
             ret = OMX_ErrorBadParameter;
+    }
+        break;
+    case kMetadataBufferTypeNativeHandleSource:
+    {
+        native_handle_t*    pNativeHandle;
+
+        /* native_handle_t */
+        Exynos_OSAL_Memcpy(&pNativeHandle, pBuffer + sizeof(MetadataBufferType), sizeof(native_handle_t*));
+
+        ppBuf[0] = (void *)(intptr_t)pNativeHandle->data[0];
+        ppBuf[1] = (void *)(intptr_t)pNativeHandle->data[1];
+
+        if (ppBuf[0] == NULL || ppBuf[1] == NULL) {
+            ret = OMX_ErrorBadParameter;
+        }
     }
         break;
     case kMetadataBufferTypeEncodeOutput:
