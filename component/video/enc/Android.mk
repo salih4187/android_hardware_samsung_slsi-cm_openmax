@@ -60,4 +60,6 @@ endif
 
 LOCAL_SHARED_LIBRARIES := libcsc liblog
 
+LOCAL_CFLAGS += -Wno-unused-variable -Wno-unused-label -Wno-unused-parameter
+
 include $(BUILD_STATIC_LIBRARY)

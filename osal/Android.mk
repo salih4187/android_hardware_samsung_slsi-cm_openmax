@@ -106,4 +106,6 @@ LOCAL_C_INCLUDES += $(ANDROID_MEDIA_INC)/openmax
 endif
 endif
 
+LOCAL_CFLAGS += -Wno-unused-variable -Wno-unused-label
+
 include $(BUILD_STATIC_LIBRARY)

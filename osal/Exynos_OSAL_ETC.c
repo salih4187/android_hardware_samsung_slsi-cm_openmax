@@ -153,7 +153,7 @@ size_t Exynos_OSAL_Strcat(OMX_PTR dest, OMX_PTR src)
     return strlcat(dest, src, (size_t)(strlen((const char *)dest) + strlen((const char *)src) + 1));
 }
 
-size_t Exynos_OSAL_Strncat(OMX_PTR dest, OMX_PTR src, size_t num)
+size_t Exynos_OSAL_Strncat(OMX_PTR dest, OMX_PTR src, size_t num __unused)
 {
     /* caution : num should be a size of dest buffer */
     return strlcat(dest, src, (size_t)(strlen((const char *)dest) + strlen((const char *)src) + 1));

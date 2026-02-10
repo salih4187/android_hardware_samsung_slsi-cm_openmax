@@ -830,7 +830,7 @@ OMX_ERRORTYPE Exynos_InputBufferGetQueue(
             }
             if (pMessage->messageType == EXYNOS_OMX_CommandFakeBuffer) {
                 Exynos_OSAL_Free(pMessage);
-                ret = OMX_ErrorCodecFlush;
+                ret = (OMX_ERRORTYPE)OMX_ErrorCodecFlush;
                 goto EXIT;
             }
 
@@ -959,7 +959,7 @@ OMX_ERRORTYPE Exynos_OutputBufferGetQueue(
             }
             if (pMessage->messageType == EXYNOS_OMX_CommandFakeBuffer) {
                 Exynos_OSAL_Free(pMessage);
-                ret = OMX_ErrorCodecFlush;
+                ret = (OMX_ERRORTYPE)OMX_ErrorCodecFlush;
                 goto EXIT;
             }
 

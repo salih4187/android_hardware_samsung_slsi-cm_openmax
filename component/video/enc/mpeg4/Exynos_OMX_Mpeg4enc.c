@@ -532,7 +532,7 @@ OMX_BOOL CheckFormatHWSupport(
     OMX_BOOL                         ret            = OMX_FALSE;
     EXYNOS_OMX_VIDEOENC_COMPONENT   *pVideoEnc      = NULL;
     EXYNOS_MPEG4ENC_HANDLE          *pMpeg4Enc      = NULL;
-    ExynosVideoColorFormatType       eVideoFormat   = VIDEO_CODING_UNKNOWN;
+    ExynosVideoColorFormatType       eVideoFormat   = (ExynosVideoColorFormatType)VIDEO_CODING_UNKNOWN;
     int i;
 
     FunctionIn();
@@ -1706,7 +1706,7 @@ OMX_ERRORTYPE Exynos_Mpeg4Enc_GetExtensionIndex(
     }
 
     if (Exynos_OSAL_Strcmp(cParameterName, EXYNOS_INDEX_CONFIG_VIDEO_INTRAPERIOD) == 0) {
-        *pIndexType = OMX_IndexConfigVideoIntraPeriod;
+        *pIndexType = (OMX_INDEXTYPE)OMX_IndexConfigVideoIntraPeriod;
         ret = OMX_ErrorNone;
         goto EXIT;
     }

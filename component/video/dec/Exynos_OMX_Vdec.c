@@ -128,9 +128,9 @@ void Exynos_Output_SetSupportFormat(EXYNOS_OMX_BASECOMPONENT *pExynosComponent)
             pOutputPort->supportFormat[nLastIndex++] = (OMX_COLOR_FORMATTYPE)OMX_SEC_COLOR_FormatYVU420Planar;
 
         /* OMX_SEC_COLOR_FormatNV21Linear */
-        ret = pVideoDec->exynos_codec_checkFormatSupport(pExynosComponent, OMX_SEC_COLOR_FormatNV21Linear);
+        ret = pVideoDec->exynos_codec_checkFormatSupport(pExynosComponent, (OMX_COLOR_FORMATTYPE)OMX_SEC_COLOR_FormatNV21Linear);
         if (ret == OMX_TRUE)
-            pOutputPort->supportFormat[nLastIndex++] = OMX_SEC_COLOR_FormatNV21Linear;
+            pOutputPort->supportFormat[nLastIndex++] = (OMX_COLOR_FORMATTYPE)OMX_SEC_COLOR_FormatNV21Linear;
 
         for (i = 0; i < nLastIndex; i++)
             Exynos_OSAL_Log(EXYNOS_LOG_TRACE, "Support Format[%d] : 0x%x", i, pOutputPort->supportFormat[i]);
@@ -755,7 +755,7 @@ OMX_BOOL Exynos_Postprocess_OutputData(OMX_COMPONENTTYPE *pOMXComponent, EXYNOS_
                     goto EXIT;
                 }
             }
-        } else if ((pExynosComponent->checkTimeStamp.needSetStartTimeStamp == OMX_TRUE)) {
+        } else if (pExynosComponent->checkTimeStamp.needSetStartTimeStamp == OMX_TRUE) {
             ret = OMX_TRUE;
             Exynos_OSAL_Log(EXYNOS_LOG_TRACE, "not set check timestame after seeking");
             goto EXIT;

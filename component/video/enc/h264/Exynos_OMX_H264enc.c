@@ -417,7 +417,7 @@ OMX_BOOL CheckFormatHWSupport(
     OMX_BOOL                         ret            = OMX_FALSE;
     EXYNOS_OMX_VIDEOENC_COMPONENT   *pVideoEnc      = NULL;
     EXYNOS_H264ENC_HANDLE           *pH264Enc       = NULL;
-    ExynosVideoColorFormatType       eVideoFormat   = VIDEO_CODING_UNKNOWN;
+    ExynosVideoColorFormatType       eVideoFormat   = (ExynosVideoColorFormatType)VIDEO_CODING_UNKNOWN;
     int i;
 
     FunctionIn();
@@ -1580,13 +1580,13 @@ OMX_ERRORTYPE Exynos_H264Enc_GetExtensionIndex(
     }
 
     if (Exynos_OSAL_Strcmp(cParameterName, EXYNOS_INDEX_CONFIG_VIDEO_INTRAPERIOD) == 0) {
-        *pIndexType = OMX_IndexConfigVideoIntraPeriod;
+        *pIndexType = (OMX_INDEXTYPE)OMX_IndexConfigVideoIntraPeriod;
         ret = OMX_ErrorNone;
         goto EXIT;
     }
 
     if (Exynos_OSAL_Strcmp(cParameterName, EXYNOS_INDEX_PARAM_PREPEND_SPSPPS_TO_IDR) == 0) {
-        *pIndexType = OMX_IndexParamPrependSPSPPSToIDR;
+        *pIndexType = (OMX_INDEXTYPE)OMX_IndexParamPrependSPSPPSToIDR;
         ret = OMX_ErrorNone;
         goto EXIT;
     }

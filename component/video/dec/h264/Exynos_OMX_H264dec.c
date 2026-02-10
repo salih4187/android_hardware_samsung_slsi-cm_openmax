@@ -252,7 +252,7 @@ OMX_BOOL CheckFormatHWSupport(
     OMX_BOOL                         ret            = OMX_FALSE;
     EXYNOS_OMX_VIDEODEC_COMPONENT   *pVideoDec      = NULL;
     EXYNOS_H264DEC_HANDLE           *pH264Dec       = NULL;
-    ExynosVideoColorFormatType       eVideoFormat   = VIDEO_CODING_UNKNOWN;
+    ExynosVideoColorFormatType       eVideoFormat   = (ExynosVideoColorFormatType)VIDEO_CODING_UNKNOWN;
     int i;
 
     FunctionIn();
@@ -1086,7 +1086,7 @@ OMX_ERRORTYPE H264CodecSrcSetup(OMX_COMPONENTTYPE *pOMXComponent, EXYNOS_OMX_DAT
     /* start header parsing */
     if (pInbufOps->Run(hMFCHandle) != VIDEO_ERROR_NONE) {
         Exynos_OSAL_Log(EXYNOS_LOG_ERROR, "Failed to run input buffer for header parsing");
-        ret = OMX_ErrorCodecInit;
+        ret = (OMX_ERRORTYPE)OMX_ErrorCodecInit;
         goto EXIT;
     }
 
@@ -1098,7 +1098,7 @@ OMX_ERRORTYPE H264CodecSrcSetup(OMX_COMPONENTTYPE *pOMXComponent, EXYNOS_OMX_DAT
     }
 
     Exynos_OSAL_SleepMillisec(0);
-    ret = OMX_ErrorInputDataDecodeYet;
+    ret = (OMX_ERRORTYPE)OMX_ErrorInputDataDecodeYet;
     H264CodecStop(pOMXComponent, INPUT_PORT_INDEX);
 
 EXIT:
@@ -2059,7 +2059,7 @@ OMX_ERRORTYPE Exynos_H264Dec_SrcIn(OMX_COMPONENTTYPE *pOMXComponent, EXYNOS_OMX_
             Exynos_OSAL_SleepMillisec(0);
         }
     } else if (bInStartCode == OMX_FALSE) {
-        ret = OMX_ErrorCorruptedFrame;
+        ret = (OMX_ERRORTYPE)OMX_ErrorCorruptedFrame;
         goto EXIT;
     }
 

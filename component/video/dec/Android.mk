@@ -58,4 +58,6 @@ ifeq ($(BOARD_USE_STOREMETADATA), true)
 LOCAL_CFLAGS += -DUSE_STOREMETADATA
 endif
 
+LOCAL_CFLAGS += -Wno-unused-variable -Wno-unused-label -Wno-unused-parameter
+
 include $(BUILD_STATIC_LIBRARY)

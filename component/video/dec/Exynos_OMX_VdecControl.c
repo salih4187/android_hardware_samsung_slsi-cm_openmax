@@ -739,7 +739,7 @@ OMX_ERRORTYPE Exynos_InputBufferGetQueue(EXYNOS_OMX_BASECOMPONENT *pExynosCompon
             }
             if (message->messageType == EXYNOS_OMX_CommandFakeBuffer) {
                 Exynos_OSAL_Free(message);
-                ret = OMX_ErrorCodecFlush;
+                ret = (OMX_ERRORTYPE)OMX_ErrorCodecFlush;
                 goto EXIT;
             }
 
@@ -846,7 +846,7 @@ OMX_ERRORTYPE Exynos_OutputBufferGetQueue(EXYNOS_OMX_BASECOMPONENT *pExynosCompo
             }
             if (message->messageType == EXYNOS_OMX_CommandFakeBuffer) {
                 Exynos_OSAL_Free(message);
-                ret = OMX_ErrorCodecFlush;
+                ret = (OMX_ERRORTYPE)OMX_ErrorCodecFlush;
                 goto EXIT;
             }
 
@@ -1658,13 +1658,13 @@ OMX_ERRORTYPE Exynos_OMX_VideoDecodeGetExtensionIndex(
 #endif
 
     if (Exynos_OSAL_Strcmp(cParameterName, EXYNOS_INDEX_PARAM_THUMBNAIL) == 0) {
-        *pIndexType = OMX_IndexVendorThumbnailMode;
+        *pIndexType = (OMX_INDEXTYPE)OMX_IndexVendorThumbnailMode;
         ret = OMX_ErrorNone;
         goto EXIT;
     }
 
     if (Exynos_OSAL_Strcmp(cParameterName, EXYNOS_INDEX_PARAM_ENABLE_THUMBNAIL) == 0) {
-        *pIndexType = OMX_IndexParamEnableThumbnailMode;
+        *pIndexType = (OMX_INDEXTYPE)OMX_IndexParamEnableThumbnailMode;
         ret = OMX_ErrorNone;
         goto EXIT;
     }
